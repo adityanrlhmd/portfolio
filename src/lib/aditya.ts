@@ -37,7 +37,7 @@ export const EXPERIENCES = [
   {
     id: 'bank-jakarta',
     company: 'Bank Jakarta',
-    role: 'Software Engineer',
+    role: 'Frontend Engineer',
     duration: { en: 'Jun 2026 - Jul 2026', id: 'Jun 2026 - Jul 2026' },
     location: 'Jakarta, Indonesia',
     description: 'Regional bank.',
@@ -59,7 +59,7 @@ export const EXPERIENCES = [
   {
     id: 'edot',
     company: 'eDOT (PT Elektronik Distribusi Otomatisasi Terkemuka)',
-    role: 'Software Engineer',
+    role: 'Frontend Engineer',
     duration: { en: 'Jan 2024 - May 2026', id: 'Jan 2024 - Mei 2026' },
     location: 'Bandung, Indonesia (Remote)',
     description: 'Technology and marketing solutions company.',
