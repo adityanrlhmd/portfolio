@@ -12,9 +12,9 @@ describe('ADITYA_RESUME', () => {
     expect(ADITYA_RESUME.photo).toBe('');
   });
 
-  it('never mentions Angular, Sass or Bootstrap in skills or summary', () => {
+  it('never mentions Sass or Bootstrap in skills or summary', () => {
     expect(ADITYA_RESUME.skills + ADITYA_RESUME.summary).not.toMatch(
-      /angular|sass|bootstrap/i
+      /sass|bootstrap/i
     );
   });
 

@@ -10,6 +10,7 @@ import {
   RiToolsLine,
 } from '@remixicon/react';
 
+import angularIcon from '@/assets/skills/angular.svg';
 import antdesignIcon from '@/assets/skills/ant-design.svg';
 import apolloIcon from '@/assets/skills/apollo.svg';
 import cssIcon from '@/assets/skills/css.svg';
@@ -63,6 +64,7 @@ export const SKILLS = {
   'react-native': { name: 'React Native', icon: reactIcon, inverted: false },
   expo: { name: 'Expo', icon: expoIcon, inverted: false },
   'vue-js': { name: 'Vue.js', icon: vueIcon, inverted: false },
+  angular: { name: 'Angular', icon: angularIcon, inverted: false },
   swiftui: { name: 'SwiftUI', icon: swiftuiIcon, inverted: false },
   // State & data
   redux: { name: 'Redux', icon: reduxIcon, inverted: false },
