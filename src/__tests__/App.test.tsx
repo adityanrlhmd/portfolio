@@ -184,13 +184,14 @@ describe('App', () => {
     const links = await screen.findAllByRole(
       'link',
       { name: 'Read the case study →' },
-      { timeout: 5000 }
+      { timeout: 10000 }
     );
     expect(links.map(link => link.getAttribute('href'))).toEqual([
       '/case-study/saku',
       '/case-study/resume-builder',
     ]);
-  });
+    // the lazy Projects chunk can take ~5s to compile on a cold full run; the test must outlast the wait
+  }, 15000);
 
   it('serves the Saku case study with its video and a link to the web app', async () => {
     window.history.pushState({}, '', '/case-study/saku');
