@@ -61,7 +61,7 @@ export const ADITYA_COVER_LETTER: Omit<CoverLetter, 'date'> = {
   company: '',
   role: 'Software Engineer',
   body: [
-    "I'm a Software Engineer focused on web and mobile, with 5+ years of building apps with React, Next.js, and React Native. At GovTech Procurement, I own the contract amendment flow of a national e-procurement platform end to end, and I'd love to bring that experience to your team.",
+    "I'm a Software Engineer focused on web and mobile, with 5+ years of building apps across React, Vue.js, Angular, and React Native, and I pick up new stacks quickly. At GovTech Procurement, I own the contract amendment flow of a national e-procurement platform end to end, and I'd love to bring that experience to your team.",
     'Along the way I set up a core banking frontend from scratch at Bank Jakarta, and built micro frontends, a document management system, and real-time chat at eDOT. I like owning features end to end, from the design handoff to the edge cases in production, and keeping big codebases easy for the next person to work on.',
     "I'm based in West Java and open to remote work or relocation. I'd be glad to talk about how I can help. Thank you for your time and consideration.",
   ].join('\n\n'),

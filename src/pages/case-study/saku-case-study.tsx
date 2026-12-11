@@ -48,7 +48,7 @@ const T = translations<
       ['Role', 'Solo: product, design, web, mobile, database'],
       [
         'Stack',
-        'Next.js 16, Expo (React Native), Supabase (Postgres, Realtime, Storage), TanStack Query, Zod, NativeWind, Tailwind, Vitest, Jest, Playwright',
+        'Bun workspaces monorepo (web, mobile, shared packages), Next.js 16, Expo (React Native), Supabase (Postgres, Realtime, Storage), TanStack Query, Zod, NativeWind, Tailwind, Vitest, Jest, Playwright',
       ],
     ],
     sections: [
@@ -170,7 +170,7 @@ const T = translations<
       ['Peran', 'Solo: produk, desain, web, mobile, database'],
       [
         'Stack',
-        'Next.js 16, Expo (React Native), Supabase (Postgres, Realtime, Storage), TanStack Query, Zod, NativeWind, Tailwind, Vitest, Jest, Playwright',
+        'Bun workspaces monorepo (web, mobile, shared packages), Next.js 16, Expo (React Native), Supabase (Postgres, Realtime, Storage), TanStack Query, Zod, NativeWind, Tailwind, Vitest, Jest, Playwright',
       ],
     ],
     sections: [
