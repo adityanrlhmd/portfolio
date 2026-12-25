@@ -114,7 +114,7 @@ export const Header = ({
           )}
 
           <div className="flex items-center gap-2">
-            {/* the portfolio points to the hub to pick a tool */}
+            {/* the portfolio points to the hub to pick a tool; on mobile the home page has it in the bottom nav */}
             {!tool && (
               <Tooltip>
                 <TooltipTrigger
@@ -122,10 +122,10 @@ export const Header = ({
                     <a
                       href={TOOLS_HUB.href}
                       aria-label={TOOLS_HUB.title[lang]}
-                      className={buttonVariants({
-                        variant: 'outline',
-                        size: 'icon',
-                      })}
+                      className={cn(
+                        buttonVariants({ variant: 'outline', size: 'icon' }),
+                        !title && 'max-sm:hidden'
+                      )}
                     />
                   }
                 >
@@ -147,12 +147,17 @@ export const Header = ({
           data-slot="bottom-nav"
           className="bg-background/80 fixed inset-x-0 bottom-0 z-50 border-t backdrop-blur-md sm:hidden"
         >
-          <ul className="flex items-center justify-evenly">
-            {NAVIGATIONS.map(nav => (
-              <li key={nav.href}>
+          <ul className="flex items-center">
+            {[
+              ...NAVIGATIONS,
+              // the hub's full title is too long for a tab
+              { ...TOOLS_HUB, title: { en: 'Tools', id: 'Tools' } },
+            ].map(nav => (
+              // tabs share the spare width, so five still fit a 320px screen
+              <li key={nav.href} className="flex-auto">
                 <a
                   data-active={activeSection === nav.href.replace('#', '')}
-                  className="text-muted-foreground hover:text-primary data-[active=true]:text-primary flex flex-col items-center justify-center p-4 text-sm"
+                  className="text-muted-foreground hover:text-primary data-[active=true]:text-primary flex flex-col items-center justify-center px-1 py-4 text-sm"
                   href={nav.href}
                 >
                   <nav.icon />

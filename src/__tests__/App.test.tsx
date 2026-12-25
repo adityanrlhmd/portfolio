@@ -122,6 +122,14 @@ describe('App', () => {
     ).not.toBeInTheDocument();
   });
 
+  it('links the mobile bottom nav to the tools hub', () => {
+    render(<App />);
+    expect(screen.getByRole('link', { name: 'Tools' })).toHaveAttribute(
+      'href',
+      '/tools'
+    );
+  });
+
   describe('header logo on a tool page', () => {
     const setReferrer = (value: string) =>
       Object.defineProperty(document, 'referrer', {
