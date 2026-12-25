@@ -34,6 +34,7 @@ import {
 
 import { CASE_STUDY, SKILLS } from '@/lib/config';
 import { translations } from '@/lib/i18n';
+import { reveal } from '@/lib/reveal';
 import { cn } from '@/lib/utils';
 
 // stacks render in the same group order as SKILLS in config
@@ -395,6 +396,132 @@ const T = translations(
   }
 );
 
+const ProjectCard = ({ project }: { project: (typeof PROJECTS)[number] }) => {
+  const { lang } = useLang();
+  const t = T[lang];
+
+  return (
+    <Card
+      ref={reveal}
+      className="group/card hover:border-primary border-b ring-0 transition-opacity lg:group-has-[*:hover]/grid:opacity-40 lg:hover:opacity-100"
+    >
+      <div
+        className={cn(
+          'relative min-h-0 overflow-hidden',
+          project.img_padding && 'py-4'
+        )}
+      >
+        <img
+          src={project.image}
+          alt={project.title}
+          width={project.imageSize[0]}
+          height={project.imageSize[1]}
+          loading="lazy"
+          decoding="async"
+          className="relative w-full object-cover transition-transform lg:group-hover/card:scale-105"
+        />
+      </div>
+
+      <CardHeader>
+        <CardTitle>
+          <h3>{project.title}</h3>
+        </CardTitle>
+        <CardDescription>
+          <p>{project.alter[lang]}</p>
+        </CardDescription>
+        <CardAction className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
+          {project.link ? (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} (${project.category}, ${t.newTab})`}
+              className="hover:text-primary flex items-center gap-2 text-xs"
+            >
+              {project.category}
+              <RiExternalLinkLine size={20} />
+            </a>
+          ) : (
+            <span className="text-xs">{project.category}</span>
+          )}
+          {project.soon && (
+            <span className="text-muted-foreground text-xs">
+              {project.soon}{' '}
+              <span className="border-primary/40 bg-primary/10 text-primary border px-1.5 py-0.5">
+                {t.soon}
+              </span>
+            </span>
+          )}
+        </CardAction>
+      </CardHeader>
+
+      <CardContent className="text-muted-foreground space-y-3">
+        <p>{project.description[lang]}</p>
+        {project.caseStudy && (
+          <a
+            href={project.caseStudy}
+            className="text-primary inline-block font-medium hover:underline"
+          >
+            {t.caseStudy}
+          </a>
+        )}
+      </CardContent>
+
+      <CardFooter>
+        <ul className="pinned:gap-1.5 flex flex-wrap gap-2">
+          {[...project.stacks]
+            .sort((a, b) => SKILL_ORDER.indexOf(a) - SKILL_ORDER.indexOf(b))
+            .map((stack, index) => (
+              <li key={index}>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <div className="pinned:p-1.5 border p-2">
+                      <img
+                        src={stack.icon}
+                        alt={stack.name}
+                        loading="lazy"
+                        title={stack.name}
+                        className={cn(
+                          'size-4 object-contain sm:size-6 pinned:size-4',
+                          stack.inverted && 'dark:invert'
+                        )}
+                      />
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>{stack.name}</p>
+                  </TooltipContent>
+                </Tooltip>
+              </li>
+            ))}
+        </ul>
+      </CardFooter>
+    </Card>
+  );
+};
+
+// These scroll sideways on large screens; the rest stay in the grid, or the section gets too long
+const FEATURED = 6;
+
+// Page scroll moves the pinned row, so the browser can't bring an off-screen card into view
+// for keyboard users: scroll the page to where that card is showing
+const showFocusedCard = (e: React.FocusEvent<HTMLElement>) => {
+  const pin = e.currentTarget;
+  const frame = pin.firstElementChild as HTMLElement;
+  const card = e.target.closest<HTMLElement>('[data-slot=card]');
+  const distance = pin.offsetHeight - frame.offsetHeight; // 0 when it isn't pinned
+  if (!card || distance <= 0 || !e.target.matches(':focus-visible')) return;
+
+  const first = card.parentElement!.firstElementChild as HTMLElement;
+  window.scrollTo({
+    top:
+      pin.getBoundingClientRect().top +
+      window.scrollY -
+      parseFloat(getComputedStyle(frame).top) +
+      Math.min(card.offsetLeft - first.offsetLeft, distance),
+  });
+};
+
 const Projects = () => {
   const { lang } = useLang();
   const t = T[lang];
@@ -402,132 +529,51 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="scroll-mt-(--header-height) border-b py-16"
+      className="pinned:pt-0 scroll-mt-(--header-height) overflow-x-clip border-b py-16"
     >
-      <div className="container space-y-10">
-        <div className="max-w-3xl space-y-4">
-          <ShinyText
-            text={t.eyebrow}
-            speed={2}
-            delay={0}
-            color="var(--primary)"
-            shineColor="#ffffff"
-            spread={120}
-            direction="left"
-            yoyo={false}
-            pauseOnHover={false}
-            disabled={false}
-            className="text-primary font-bold"
-          />
-          <h2 className="text-4xl font-bold lg:text-5xl lg:leading-tight">
-            {t.title}
-          </h2>
-          <p className="text-muted-foreground text-sm md:text-base">
-            {t.intro}
-          </p>
-        </div>
-
-        <div className="group/grid grid grid-cols-1 gap-4 md:grid-cols-2">
-          {PROJECTS.map((project, index) => (
-            <Card
-              key={index}
-              className="group/card hover:border-primary border-b ring-0 transition-opacity lg:group-has-[*:hover]/grid:opacity-40 lg:hover:opacity-100"
-            >
-              <div
-                className={cn(
-                  'relative overflow-hidden',
-                  project.img_padding && 'py-4'
-                )}
-              >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  width={project.imageSize[0]}
-                  height={project.imageSize[1]}
-                  loading="lazy"
-                  decoding="async"
-                  className="relative w-full object-cover transition-transform lg:group-hover/card:scale-105"
+      <div className="container">
+        <div className="@container">
+          <div
+            className="projects-pin"
+            style={{ '--cards': FEATURED } as React.CSSProperties}
+            onFocus={showFocusedCard}
+          >
+            <div className="pinned:sticky pinned:top-(--header-height) pinned:flex pinned:h-[calc(100svh-var(--header-height))] pinned:flex-col pinned:justify-center pinned:gap-6 pinned:py-6 pinned:space-y-0 space-y-10">
+              <div className="pinned:grid pinned:max-w-none pinned:grid-cols-2 pinned:items-end pinned:gap-x-8 pinned:gap-y-2 pinned:space-y-0 max-w-3xl space-y-4">
+                <ShinyText
+                  text={t.eyebrow}
+                  speed={2}
+                  delay={0}
+                  color="var(--primary)"
+                  shineColor="#ffffff"
+                  spread={120}
+                  direction="left"
+                  yoyo={false}
+                  pauseOnHover={false}
+                  disabled={false}
+                  className="text-primary pinned:col-span-2 font-bold"
                 />
+                <h2 className="text-4xl font-bold lg:text-5xl lg:leading-tight">
+                  {t.title}
+                </h2>
+                <p className="text-muted-foreground text-sm md:text-base">
+                  {t.intro}
+                </p>
               </div>
 
-              <CardHeader>
-                <CardTitle>
-                  <h3>{project.title}</h3>
-                </CardTitle>
-                <CardDescription>
-                  <p>{project.alter[lang]}</p>
-                </CardDescription>
-                <CardAction className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
-                  {project.link ? (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} (${project.category}, ${t.newTab})`}
-                      className="hover:text-primary flex items-center gap-2 text-xs"
-                    >
-                      {project.category}
-                      <RiExternalLinkLine size={20} />
-                    </a>
-                  ) : (
-                    <span className="text-xs">{project.category}</span>
-                  )}
-                  {project.soon && (
-                    <span className="text-muted-foreground text-xs">
-                      {project.soon}{' '}
-                      <span className="border-primary/40 bg-primary/10 text-primary border px-1.5 py-0.5">
-                        {t.soon}
-                      </span>
-                    </span>
-                  )}
-                </CardAction>
-              </CardHeader>
+              <div className="projects-track group/grid pinned:flex pinned:w-max pinned:*:w-(--card-width) pinned:*:shrink-0 grid min-h-0 grid-cols-1 gap-4 md:grid-cols-2">
+                {PROJECTS.slice(0, FEATURED).map(project => (
+                  <ProjectCard key={project.title} project={project} />
+                ))}
+              </div>
+            </div>
+          </div>
 
-              <CardContent className="text-muted-foreground space-y-3">
-                <p>{project.description[lang]}</p>
-                {project.caseStudy && (
-                  <a
-                    href={project.caseStudy}
-                    className="text-primary inline-block font-medium hover:underline"
-                  >
-                    {t.caseStudy}
-                  </a>
-                )}
-              </CardContent>
-
-              <CardFooter>
-                <ul className="flex flex-wrap gap-2">
-                  {[...project.stacks]
-                    .sort(
-                      (a, b) => SKILL_ORDER.indexOf(a) - SKILL_ORDER.indexOf(b)
-                    )
-                    .map((stack, index) => (
-                      <li key={index}>
-                        <Tooltip>
-                          <TooltipTrigger>
-                            <div className="border p-2">
-                              <img
-                                src={stack.icon}
-                                alt={stack.name}
-                                loading="lazy"
-                                title={stack.name}
-                                className={cn(
-                                  'size-4 object-contain sm:size-6',
-                                  stack.inverted && 'dark:invert'
-                                )}
-                              />
-                            </div>
-                          </TooltipTrigger>
-                          <TooltipContent>
-                            <p>{stack.name}</p>
-                          </TooltipContent>
-                        </Tooltip>
-                      </li>
-                    ))}
-                </ul>
-              </CardFooter>
-            </Card>
-          ))}
+          <div className="group/grid mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {PROJECTS.slice(FEATURED).map(project => (
+              <ProjectCard key={project.title} project={project} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

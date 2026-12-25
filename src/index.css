@@ -5,6 +5,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* the projects row scrolls sideways; anywhere this doesn't match it's the plain grid */
+@custom-variant pinned {
+  @media (min-width: 64rem) and (min-height: 44rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @slot;
+    }
+  }
+}
+
 @theme inline {
   --font-heading: var(--font-mono);
   --font-mono: 'JetBrains Mono Variable', monospace;
@@ -286,6 +295,64 @@
     var(--foreground) 20%,
     transparent
   );
+}
+
+/* Horizontal projects row: the wrapper is as much taller than its sticky frame as the row is
+   wider than the container, so 1px of page scroll moves the row 1px */
+.projects-pin {
+  --card-width: 32rem;
+  --distance: calc(
+    var(--cards) * var(--card-width) + (var(--cards) - 1) * 1rem - 100cqw
+  );
+
+  @variant pinned {
+    height: calc(var(--distance) + 100svh - var(--header-height));
+    view-timeline: --projects block;
+    view-timeline-inset: var(--header-height) 0px;
+  }
+}
+
+.projects-track {
+  @variant pinned {
+    animation: projects-slide linear both;
+    animation-timeline: --projects;
+    animation-range: contain 0% contain 100%;
+  }
+}
+
+@keyframes projects-slide {
+  to {
+    transform: translateX(calc(-1 * var(--distance)));
+  }
+}
+
+/* "5⁺ Years": the outlined text lags behind the page scroll while the number runs ahead */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .years {
+      view-timeline: --years block;
+    }
+    .years-backdrop,
+    .years-number {
+      animation: years-parallax linear both;
+      animation-timeline: --years;
+    }
+    .years-backdrop {
+      --shift: -5rem;
+    }
+    .years-number {
+      --shift: 4rem;
+    }
+  }
+}
+
+@keyframes years-parallax {
+  from {
+    transform: translateY(var(--shift));
+  }
+  to {
+    transform: translateY(calc(-1 * var(--shift)));
+  }
 }
 
 /* theme toggle: circular reveal is driven from toggle-button.tsx */

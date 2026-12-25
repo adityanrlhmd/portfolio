@@ -10,6 +10,7 @@ import {
 
 import { EXPERIENCES } from '@/lib/aditya';
 import { translations } from '@/lib/i18n';
+import { reveal } from '@/lib/reveal';
 
 const T = translations(
   {
@@ -67,7 +68,7 @@ const Experience = () => {
         <div className="md:col-span-3">
           <Accordion>
             {EXPERIENCES.map(exp => (
-              <AccordionItem key={exp.id} value={exp.id}>
+              <AccordionItem key={exp.id} ref={reveal} value={exp.id}>
                 <AccordionTrigger hideArrow className="items-end">
                   <div className="flex flex-col text-base">
                     {exp.company}
@@ -94,18 +95,21 @@ const Experience = () => {
         </div>
       </div>
 
-      <div className="flex flex-col space-y-2 text-center">
+      <div className="years flex flex-col space-y-2 text-center">
         <div className="relative">
-          <ScrollVelocity
-            texts={['DEVELOPMENT • ARCHITECTURE • INTERFACE •']}
-            velocity={100}
-            className="text-stroke pointer-events-none text-[14rem] leading-[0.8] font-black md:text-[17rem]"
-            numCopies={2}
-            damping={50}
-            stiffness={400}
-          />
+          {/* it drifts over the last job row, so it must not take its clicks */}
+          <div className="years-backdrop pointer-events-none">
+            <ScrollVelocity
+              texts={['DEVELOPMENT • ARCHITECTURE • INTERFACE •']}
+              velocity={100}
+              className="text-stroke pointer-events-none text-[14rem] leading-[0.8] font-black md:text-[17rem]"
+              numCopies={2}
+              damping={50}
+              stiffness={400}
+            />
+          </div>
 
-          <div className="absolute top-1/2 left-1/2 z-10 -translate-x-1/2 translate-y-[-45%]">
+          <div className="years-number absolute top-1/2 left-1/2 z-10 -translate-x-1/2 translate-y-[-45%]">
             <ShinyText
               text="5⁺"
               speed={2}
@@ -122,7 +126,7 @@ const Experience = () => {
           </div>
         </div>
 
-        <div className="container max-w-4xl space-y-4">
+        <div className="relative container max-w-4xl space-y-4">
           <h3 className="text-3xl font-bold md:text-4xl">
             <span className="sr-only">5⁺</span> {t.years}
           </h3>

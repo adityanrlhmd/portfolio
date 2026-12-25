@@ -19,6 +19,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
 import { translations } from '@/lib/i18n';
+import { reveal } from '@/lib/reveal';
 import { cn } from '@/lib/utils';
 
 const T = translations(
@@ -117,7 +118,7 @@ const Contact = () => {
   return (
     <section id="contact" className="scroll-mt-(--header-height) py-16">
       <div className="container grid grid-cols-1 gap-8 md:grid-cols-2">
-        <div className="space-y-4">
+        <div ref={reveal} className="space-y-4">
           <ShinyText
             text={t.eyebrow}
             speed={2}
@@ -140,6 +141,7 @@ const Contact = () => {
         </div>
 
         <form
+          ref={reveal}
           id={formId}
           onSubmit={contactForm.handleSubmit(onSubmit)}
           className="space-y-4"
