@@ -167,7 +167,7 @@ export const ADITYA_RESUME: Resume = {
   location: 'West Java, Indonesia (Open to Remote/Relocation)',
   links: 'linkedin.com/in/adityanurulhamda\nadityahamda.vercel.app',
   summary:
-    'Software Engineer focused on web and mobile, with 5+ years shipping products in government procurement, core banking, and enterprise platforms. Works across React, Vue.js, Angular, and React Native, with hands-on frontend architecture experience in monorepos, micro frontends, and feature-flagged releases. Picks up new stacks quickly and keeps large codebases maintainable for the next engineer.',
+    'Software Engineer focused on web and mobile, with 5+ years shipping products in government procurement, core banking, and enterprise platforms. Works across React, Next.js, Vue.js, Angular, and React Native, with hands-on frontend architecture experience in monorepos, micro frontends, and feature-flagged releases. Picks up new stacks quickly and keeps large codebases maintainable for the next engineer.',
   photo: '',
   skills: [
     'Languages: TypeScript, JavaScript (ES6+), Swift, HTML, CSS.',
@@ -175,7 +175,7 @@ export const ADITYA_RESUME: Resume = {
     'Mobile: React Native (Expo), SwiftUI.',
     'Backend & APIs: Node.js, Next.js Route Handlers, GraphQL, REST API, Supabase.',
     'Data & State: TanStack Query, Apollo Client, Redux, Zustand, Zod.',
-    'Architecture & Testing: Monorepo (Turborepo), Micro Frontends (Next.js Multi-Zones), SSR, Feature Flags (Unleash), Vitest, Unit & Integration Testing.',
+    'Architecture & Testing: Monorepo (Turborepo), Micro Frontends (Next.js Multi-Zones), SSR, Feature Flags (Unleash, Firebase Remote Config), Vitest, Unit & Integration Testing.',
     'Tools: Git, React PDF, Web3 (Moralis), AI-Assisted Development.',
   ].join('\n'),
   achievements:
