@@ -6,7 +6,7 @@ export const EXPERIENCES = [
   {
     id: 'govtech-procurement',
     company: 'GovTech Procurement',
-    role: 'Software Engineer',
+    role: 'Software Engineer - Frontend',
     duration: { en: 'Jul 2026 - Present', id: 'Jul 2026 - Sekarang' },
     location: 'Jakarta, Indonesia (Hybrid)',
     description:
