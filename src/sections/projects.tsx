@@ -1,5 +1,7 @@
 import { RiExternalLinkLine } from '@remixicon/react';
 
+import { useState } from 'react';
+
 import cuantv from '@/assets/projects/cuantv.webp';
 import edotChat from '@/assets/projects/edot-chat.webp';
 import edotLP from '@/assets/projects/edot-landing-page.webp';
@@ -534,6 +536,15 @@ const showFocusedCard = (e: React.FocusEvent<HTMLElement>) => {
 const Projects = () => {
   const { lang } = useLang();
   const t = T[lang];
+  const [current, setCurrent] = useState(0); // the card the phone row is swiped to
+
+  // measured over the whole run, because the last card stops at the row's right edge, not its left
+  const trackSwipe = (e: React.UIEvent<HTMLElement>) => {
+    const { scrollLeft, scrollWidth, clientWidth } = e.currentTarget;
+    const run = scrollWidth - clientWidth;
+    if (run > 0)
+      setCurrent(Math.round((scrollLeft / run) * (PROJECTS.length - 1)));
+  };
 
   return (
     <section
@@ -574,9 +585,26 @@ const Projects = () => {
                   (-mx-4 undoes the container padding) so the next card shows it's there.
                   The cards skip their fade-up there (opacity-100!, translate-none!): one that is
                   clipped by the row never counts as scrolled into view, so it would stay hidden */}
-              <div className="projects-track group/grid pinned:flex pinned:w-max pinned:*:w-(--card-width) pinned:*:shrink-0 grid min-h-0 grid-cols-1 gap-4 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:*:w-[85%] max-sm:*:shrink-0 max-sm:*:translate-none! max-sm:*:snap-start max-sm:*:opacity-100! md:grid-cols-2">
+              <div
+                onScroll={trackSwipe}
+                className="projects-track group/grid pinned:flex pinned:w-max pinned:*:w-(--card-width) pinned:*:shrink-0 mb-4 grid min-h-0 grid-cols-1 gap-4 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:*:w-[85%] max-sm:*:shrink-0 max-sm:*:translate-none! max-sm:*:snap-start max-sm:*:opacity-100! sm:mb-0 md:grid-cols-2"
+              >
                 {PROJECTS.map(project => (
                   <ProjectCard key={project.title} project={project} />
+                ))}
+              </div>
+
+              <div
+                aria-hidden
+                data-testid="swipe-position"
+                className="flex justify-center gap-2 sm:hidden"
+              >
+                {PROJECTS.map((project, i) => (
+                  <span
+                    key={project.title}
+                    data-active={i === current}
+                    className="bg-muted-foreground/40 data-[active=true]:bg-primary size-2 transition-[width,background-color] data-[active=true]:w-6 motion-reduce:transition-none"
+                  />
                 ))}
               </div>
             </div>

@@ -278,6 +278,25 @@ describe('App', () => {
     expect(steps).toEqual(['Discuss', 'Design', 'Build', 'Review', 'Ship']);
   });
 
+  it('marks which project card the phone row is swiped to', async () => {
+    render(<App />);
+    const dots = [...(await screen.findByTestId('swipe-position')).children];
+    const active = () =>
+      dots.findIndex(dot => dot.getAttribute('data-active') === 'true');
+    expect(active()).toBe(0);
+
+    // sizes from a 390px phone, where the last card stops short of the left edge
+    const row = document.querySelector('.projects-track') as HTMLElement;
+    Object.defineProperties(row, {
+      scrollWidth: { value: 1938 },
+      clientWidth: { value: 390 },
+    });
+    fireEvent.scroll(row, { target: { scrollLeft: 320 } });
+    expect(active()).toBe(1);
+    fireEvent.scroll(row, { target: { scrollLeft: 1548 } });
+    expect(active()).toBe(dots.length - 1);
+  });
+
   it('lists the older projects as rows that open to their details', async () => {
     const user = userEvent.setup();
     render(<App />);
