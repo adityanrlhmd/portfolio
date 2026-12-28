@@ -88,6 +88,19 @@ const T = translations<
         ],
       },
       {
+        title: 'Quick to record, quick to find',
+        paragraphs: [
+          'The more steps an entry takes, the more entries get skipped. So a new transaction opens on your default category, or on the one you’ve used most in the last 60 days, with your other regulars one tap away. A few more things cut the work down:',
+        ],
+        list: [
+          '**Record again.** Once three notes in 60 days start with the same word, like “Kopi”, it becomes a button on the phone’s home screen. Tapping it opens the form filled in like the last one.',
+          '**Sums in the amount field.** Splitting a bill is `150000/2`, typed right where the amount goes. The phone shows its own + − × ÷ keys, and only the result is saved.',
+          '**Save & add another.** The form stays open and keeps the date, wallet and category, for catching up on a whole day at once.',
+          '**Search beyond the note.** Notes are often short or empty, so search also matches the category, the wallet and the exact amount.',
+          '**A daily reminder**, if you want one. It stays quiet on days you’ve already recorded something.',
+        ],
+      },
+      {
         title: 'Recording by chat',
         paragraphs: [
           'Opening an app for every coffee is the step people skip. So Saku has a **Telegram bot**: send it `kopi 20rb gopay` and a Rp20,000 coffee is booked from the GoPay wallet. The reply has buttons to change the category or the wallet, or to cancel. On Monday morning it sends a summary of last week: what went out, what came in, how spending compares with the week before, and the three biggest categories.',
@@ -107,6 +120,14 @@ const T = translations<
         ],
         images: [
           shot(money, 'Quick entry and a credit card bill split by statement'),
+        ],
+      },
+      {
+        title: 'How much is safe to spend?',
+        paragraphs: [
+          'A balance alone is misleading, because part of it already belongs to next week’s bills. So the home screen leads with what’s **safe to spend until the end of the month**: your everyday money minus everything still due by then, from recurring bills and planned savings to debts and credit card bills. Income that hasn’t arrived is never counted.',
+          'With it comes a **health score from 0 to 100**. An emergency fund is worth 40 points, full at six months of spending. The other 60 are split evenly between how much of your income goes to instalments and how much is left over each month. Income and spending are averaged over the last three full months, leaving out loans and balance corrections, so borrowing money never looks like earning it. With no income to compare against, the app says there isn’t enough data instead of making up a number.',
+          'Both figures come from the same shared package as the rules above, so the web and the phone work them out the same way.',
         ],
       },
       {
@@ -147,7 +168,7 @@ const T = translations<
         list: [
           'About 1,000 commits since July 2026',
           '69 database migrations',
-          '580+ mobile unit tests, plus Vitest suites for the shared package and the web, and a Playwright smoke test for the auth guard',
+          '600+ mobile unit tests, plus Vitest suites for the shared package and the web, and a Playwright smoke test for the auth guard',
         ],
       },
       {
@@ -218,6 +239,19 @@ const T = translations<
         ],
       },
       {
+        title: 'Cepat dicatat, gampang dicari',
+        paragraphs: [
+          'Makin banyak langkahnya, makin banyak transaksi yang kelewat. Jadi form transaksi baru langsung kebuka di kategori default-mu, atau di kategori yang paling sering dipakai 60 hari terakhir, dan kategori langganan lainnya tinggal sekali tap. Beberapa hal lain yang bikin nyatet lebih ringkas:',
+        ],
+        list: [
+          '**Catat lagi.** Kalau dalam 60 hari ada tiga catatan yang diawali kata yang sama, misalnya “Kopi”, kata itu jadi tombol di beranda HP. Sekali tap, form-nya kebuka dan udah terisi kayak catatan terakhir.',
+          '**Hitung langsung di kolom nominal.** Patungan tinggal ketik `150000/2` di kolomnya. Di HP ada tombol + − × ÷ sendiri, dan yang disimpan cuma hasilnya.',
+          '**Simpan & tambah lagi.** Form-nya tetap kebuka, dan tanggal, dompet, serta kategorinya nggak berubah, pas buat nyatet belanjaan seharian sekaligus.',
+          '**Pencarian nggak cuma dari catatan.** Catatan sering pendek atau kosong, jadi pencariannya juga nyocokin kategori, dompet, dan nominal yang persis.',
+          '**Pengingat harian**, kalau mau dinyalain. Di hari yang udah ada catatannya, pengingatnya nggak muncul.',
+        ],
+      },
+      {
         title: 'Nyatet lewat chat',
         paragraphs: [
           'Buka aplikasi tiap kali beli kopi itu langkah yang paling sering dilewatin. Makanya Saku punya **bot Telegram**: kirim `kopi 20rb gopay`, dan kopi Rp20.000 langsung kecatat dari wallet GoPay. Balasannya ada tombol buat ganti kategori, ganti dompet, atau batal. Tiap Senin pagi bot-nya ngirim ringkasan minggu lalu: uang keluar, uang masuk, naik atau turunnya pengeluaran dari minggu sebelumnya, dan tiga kategori terbesar.',
@@ -237,6 +271,14 @@ const T = translations<
         ],
         images: [
           shot(money, 'Input cepat dan tagihan kartu kredit per siklus'),
+        ],
+      },
+      {
+        title: 'Berapa yang aman dipakai?',
+        paragraphs: [
+          'Saldo doang bisa nipu, karena sebagian udah jadi jatah tagihan minggu depan. Makanya yang paling atas di beranda itu angka **aman dipakai sampai akhir bulan**: uang harianmu dikurangi semua yang masih harus dibayar sampai saat itu, dari tagihan rutin dan jatah tabungan sampai utang dan tagihan kartu kredit. Pemasukan yang belum masuk nggak pernah dihitung.',
+          'Di situ juga ada **skor kesehatan keuangan dari 0 sampai 100**. Dana darurat nilainya 40 poin, penuh kalau cukup buat enam bulan pengeluaran. Sisanya, 60 poin, dibagi rata antara seberapa besar pemasukan yang kepakai buat cicilan dan seberapa banyak yang tersisa tiap bulan. Pemasukan dan pengeluarannya dirata-rata dari tiga bulan penuh terakhir, tanpa pinjaman dan penyesuaian saldo, jadi ngutang nggak pernah kelihatan kayak dapat uang. Kalau belum ada pemasukan buat dibandingin, aplikasinya bilang datanya belum cukup, bukan ngarang angka.',
+          'Dua angka ini dihitung di package bareng yang sama dengan aturan di atas, jadi cara hitung di web dan di HP pasti sama.',
         ],
       },
       {
@@ -277,7 +319,7 @@ const T = translations<
         list: [
           'Sekitar 1.000 commit sejak Juli 2026',
           '69 migration database',
-          '580+ unit test mobile, plus suite Vitest buat package bareng dan web, dan satu smoke test Playwright buat auth guard',
+          '600+ unit test mobile, plus suite Vitest buat package bareng dan web, dan satu smoke test Playwright buat auth guard',
         ],
       },
       {
