@@ -43,12 +43,12 @@ const T = translations<
   {
     eyebrow: '⚡︎ Case Study',
     title: 'A family budget that two phones can share',
-    lead: 'Saku keeps your money in one place, whether you track it alone or with the whole family, and everyone in a household can record a transaction from their own phone or laptop. It runs on the web, Android and iOS, in Indonesian and English, and costs nothing to run.',
+    lead: 'Saku keeps your money in one place, whether you track it alone or with the whole family, and everyone in a household can record a transaction from their own phone, their laptop or a Telegram chat. It runs on the web, Android and iOS, in Indonesian and English, and costs nothing to run.',
     facts: [
       ['Role', 'Solo: product, design, web, mobile, database'],
       [
         'Stack',
-        'Bun workspaces monorepo (web, mobile, shared packages), Next.js 16, Expo (React Native), Supabase (Postgres, Realtime, Storage), TanStack Query, Zod, NativeWind, Tailwind, Vitest, Jest, Playwright',
+        'Bun workspaces monorepo (web, mobile, shared packages), Next.js 16, Expo (React Native), Supabase (Postgres, Realtime, Storage, Edge Functions), TanStack Query, Zod, NativeWind, Tailwind, Vitest, Jest, Playwright',
       ],
     ],
     sections: [
@@ -85,6 +85,14 @@ const T = translations<
           'New records were the easy part. Each one carries an id minted on the phone and is written `on conflict do nothing`, so sending it late, or twice, can never book it twice. Because that id is final from the start, a wallet created offline can take an expense offline straight away, and the outbox sends the wallet first.',
           'Edits were the hard part. If Budi changes “Lunch” offline while Ani changes the same row online, sending Budi’s version later would quietly erase Ani’s. So a queued edit is sent as a compare-and-set on a row version that a Postgres trigger keeps (`updated_at`, `updated_by`). Usually nobody touched the row, and the edit applies without a word. On a real clash, **only the person who was offline is asked**: keep my version, or take Ani’s. Ani is never interrupted about a change she didn’t make.',
           'A balance correction is worked out when it’s sent, not when it’s typed, and it waits behind everything queued before it. That way it still lands on the exact figure the user read off their bank, even if Ani recorded something in that wallet in the meantime.',
+        ],
+      },
+      {
+        title: 'Recording by chat',
+        paragraphs: [
+          'Opening an app for every coffee is the step people skip. So Saku has a **Telegram bot**: send it `kopi 20rb gopay` and a Rp20,000 coffee is booked from the GoPay wallet. The reply has buttons to change the category or the wallet, or to cancel. On Monday morning it sends a summary of last week: what went out, what came in, how spending compares with the week before, and the three biggest categories.',
+          'There’s no AI in it. Fixed rules read the message, so it costs nothing to run. If the amount could mean two things, like a bare `20`, the bot asks “Rp20 or Rp20,000?” instead of guessing. When the message names no category, it looks at how that person filed similar notes before.',
+          'It runs as a Supabase Edge Function. Telegram can deliver the same message twice, so every booking is tied to the message’s update id, and a repeat books nothing. An account is linked with a one-time code from Settings that expires after ten minutes, and the bot can only change or cancel **the transactions it booked itself**.',
         ],
       },
       {
@@ -128,6 +136,7 @@ const T = translations<
         title: 'Trade-offs',
         paragraphs: [
           'There’s **no bank import**. Every transaction is entered by hand, which keeps bank credentials out of the app at the cost of some typing.',
+          '**The bot only speaks Indonesian**, and it only records income and expenses. Transfers, debts and savings still need the app.',
           'It’s **not in the stores yet**. Android installs as an APK from the web app and the iPhone build is installed locally: fine for a family, but not a public launch.',
           '**Deleting needs a signal.** Deleting a wallet, a debt, a budget or a savings goal still needs a connection, because the server first checks whether it’s still in use, and refusing later, after you’ve moved on, would be worse. Offline, the app says so up front and changes nothing on screen.',
         ],
@@ -137,7 +146,7 @@ const T = translations<
         paragraphs: [],
         list: [
           'About 1,000 commits since July 2026',
-          '67 database migrations',
+          '69 database migrations',
           '580+ mobile unit tests, plus Vitest suites for the shared package and the web, and a Playwright smoke test for the auth guard',
         ],
       },
@@ -145,7 +154,6 @@ const T = translations<
         title: 'What’s next',
         paragraphs: ['Some of what I’m exploring, **not promises**:'],
         list: [
-          '**Record by chat.** Parents who’d rather not install an app could log spending from WhatsApp in plain words, with a confirmation before anything is saved.',
           '**Ask your own AI assistant.** Connect Saku to an assistant like Claude and ask “how much did we spend on food this month?”',
           '**Investments.** Mutual funds, stocks and time deposits, next to the wallets and gold already there.',
           '**Scan a receipt** into its line items.',
@@ -165,12 +173,12 @@ const T = translations<
   {
     eyebrow: '⚡︎ Studi Kasus',
     title: 'Anggaran keluarga yang bisa dipakai bareng dari dua HP',
-    lead: 'Saku ngumpulin uangmu di satu tempat, mau dicatat sendiri atau bareng satu keluarga, dan tiap anggota rumah tangga bisa nyatet transaksi dari HP atau laptop masing-masing. Jalan di web, Android, dan iOS, bisa bahasa Indonesia dan Inggris, dan biaya jalaninnya nol.',
+    lead: 'Saku ngumpulin uangmu di satu tempat, mau dicatat sendiri atau bareng satu keluarga, dan tiap anggota rumah tangga bisa nyatet transaksi dari HP, laptop, atau chat Telegram masing-masing. Jalan di web, Android, dan iOS, bisa bahasa Indonesia dan Inggris, dan biaya jalaninnya nol.',
     facts: [
       ['Peran', 'Solo: produk, desain, web, mobile, database'],
       [
         'Stack',
-        'Bun workspaces monorepo (web, mobile, shared packages), Next.js 16, Expo (React Native), Supabase (Postgres, Realtime, Storage), TanStack Query, Zod, NativeWind, Tailwind, Vitest, Jest, Playwright',
+        'Bun workspaces monorepo (web, mobile, shared packages), Next.js 16, Expo (React Native), Supabase (Postgres, Realtime, Storage, Edge Functions), TanStack Query, Zod, NativeWind, Tailwind, Vitest, Jest, Playwright',
       ],
     ],
     sections: [
@@ -207,6 +215,14 @@ const T = translations<
           'Catatan baru itu bagian yang gampang. Tiap catatan bawa id yang dibikin di HP dan ditulis `on conflict do nothing`, jadi kalau kekirim telat atau dobel, nggak bakal kecatat dua kali. Karena id-nya udah final dari awal, wallet yang dibikin pas offline langsung bisa dipakai nyatet pengeluaran pas offline juga, dan antreannya ngirim wallet itu duluan.',
           'Bagian yang susah itu edit. Kalau Budi ngubah “Makan siang” pas offline, sementara Ani ngubah baris yang sama pas online, versi Budi yang kekirim belakangan bakal diam-diam ngehapus perubahan Ani. Makanya edit yang ngantre dikirim sebagai compare-and-set, pakai versi baris yang dijaga trigger Postgres (`updated_at`, `updated_by`). Biasanya nggak ada yang nyentuh baris itu, jadi editnya langsung masuk tanpa nanya apa-apa. Kalau beneran bentrok, **yang ditanya cuma orang yang tadinya offline**: pakai versiku, atau pakai versi Ani. Ani nggak pernah diganggu soal perubahan yang bukan dia yang bikin.',
           'Penyesuaian saldo dihitung pas dikirim, bukan pas diketik, dan nunggu giliran di belakang semua yang ngantre sebelumnya. Jadi saldonya tetap pas di angka yang dilihat user di aplikasi banknya, walaupun Ani sempat nyatet sesuatu di dompet itu.',
+        ],
+      },
+      {
+        title: 'Nyatet lewat chat',
+        paragraphs: [
+          'Buka aplikasi tiap kali beli kopi itu langkah yang paling sering dilewatin. Makanya Saku punya **bot Telegram**: kirim `kopi 20rb gopay`, dan kopi Rp20.000 langsung kecatat dari wallet GoPay. Balasannya ada tombol buat ganti kategori, ganti dompet, atau batal. Tiap Senin pagi bot-nya ngirim ringkasan minggu lalu: uang keluar, uang masuk, naik atau turunnya pengeluaran dari minggu sebelumnya, dan tiga kategori terbesar.',
+          'Nggak ada AI di dalamnya. Pesannya dibaca pakai aturan tetap, jadi biaya jalaninnya nol. Kalau nominalnya bisa berarti dua hal, misalnya cuma `20`, bot-nya nanya “Rp20 atau Rp20.000?”, bukan nebak. Kalau kategorinya nggak disebut, bot-nya lihat dulu catatan serupa dari orang itu biasanya masuk kategori apa.',
+          'Bot-nya jalan sebagai Supabase Edge Function. Telegram bisa ngirim pesan yang sama dua kali, jadi tiap catatan diikat ke update id pesannya, dan kiriman ulang nggak bikin catatan dobel. Akun disambungin pakai kode sekali pakai dari Pengaturan yang hangus dalam sepuluh menit, dan bot-nya cuma bisa ngubah atau batalin **transaksi yang dia catat sendiri**.',
         ],
       },
       {
@@ -250,6 +266,7 @@ const T = translations<
         title: 'Trade-off',
         paragraphs: [
           '**Nggak ada import dari bank.** Tiap transaksi dicatat manual, jadi kredensial bank nggak pernah masuk ke aplikasi, gantinya ya ngetik sedikit.',
+          '**Bot-nya cuma ngerti bahasa Indonesia**, dan cuma bisa nyatet pemasukan dan pengeluaran. Transfer, utang, dan tabungan tetap lewat aplikasi.',
           '**Belum ada di store.** Android di-install sebagai APK dari web-nya dan versi iPhone di-install lokal: cukup buat keluarga, tapi belum rilis publik.',
           '**Ngehapus butuh sinyal.** Ngehapus wallet, utang, budget, atau target tabungan masih butuh koneksi, karena server ngecek dulu apakah datanya masih dipakai, dan kalau baru nolak belakangan, pas user udah lanjut ngapain, malah lebih repot. Pas offline, aplikasinya langsung bilang dari awal dan nggak ngubah apa-apa di layar.',
         ],
@@ -259,7 +276,7 @@ const T = translations<
         paragraphs: [],
         list: [
           'Sekitar 1.000 commit sejak Juli 2026',
-          '67 migration database',
+          '69 migration database',
           '580+ unit test mobile, plus suite Vitest buat package bareng dan web, dan satu smoke test Playwright buat auth guard',
         ],
       },
@@ -267,7 +284,6 @@ const T = translations<
         title: 'Rencana ke depan',
         paragraphs: ['Beberapa yang lagi aku jajaki, **belum janji**:'],
         list: [
-          '**Nyatet lewat chat.** Orang tua yang ogah install aplikasi bisa nyatet pengeluaran dari WhatsApp pakai bahasa sehari-hari, dan ada konfirmasi dulu sebelum disimpan.',
           '**Tanya ke asisten AI sendiri.** Sambungin Saku ke asisten kayak Claude, terus tanya “bulan ini kita habis berapa buat makan?”',
           '**Investasi.** Reksadana, saham, dan deposito, di samping wallet dan emas yang udah ada.',
           '**Scan struk** jadi rincian per item.',

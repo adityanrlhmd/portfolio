@@ -62,8 +62,8 @@ const PROJECTS = [
     image: saku,
     imageSize: [1200, 724],
     description: {
-      en: "A money tracker for yourself or a whole household. Bank accounts, e-wallets, cash, gold and credit cards live in one place, and in a household, what one person records shows up on everyone else's phone and laptop in real time. I built it alone: a Next.js web app, an Expo app for Android and iOS, and the Supabase backend they share, all in Indonesian and English.",
-      id: 'Pencatat keuangan buat sendiri atau satu rumah tangga. Rekening bank, e-wallet, uang tunai, emas, dan kartu kredit ngumpul di satu tempat, dan kalau dipakai bareng keluarga, yang dicatat satu orang langsung muncul real time di HP dan laptop anggota lainnya. Aku bangun sendirian: web Next.js, aplikasi Expo buat Android dan iOS, dan backend Supabase yang dipakai bareng, semuanya bisa bahasa Indonesia dan Inggris.',
+      en: "A money tracker for yourself or a whole household. Bank accounts, e-wallets, cash, gold and credit cards sit in one place, and what one person records shows up on everyone else's phone in real time. You can also log spending by messaging a Telegram bot. I built it alone: a Next.js web app, an Expo app and a Supabase backend, in Indonesian and English.",
+      id: 'Pencatat keuangan buat sendiri atau satu keluarga. Rekening, e-wallet, tunai, emas, dan kartu kredit ngumpul di satu tempat, dan catatan satu orang langsung muncul di HP anggota lainnya. Bisa juga nyatet lewat chat ke bot Telegram. Aku bangun sendirian: web Next.js, aplikasi Expo, dan backend Supabase, dalam dua bahasa.',
     },
     link: 'https://saku-aditt.vercel.app',
     caseStudy: CASE_STUDY.saku,
@@ -406,14 +406,15 @@ const T = translations(
 );
 
 const Stacks = ({ stacks }: { stacks: (typeof SKILL_ORDER)[number][] }) => (
-  <ul className="pinned:gap-1.5 flex flex-wrap gap-2">
+  // eight to a row on phones, so the longest stack stays at two rows
+  <ul className="pinned:gap-1.5 flex flex-wrap gap-2 max-sm:grid max-sm:w-full max-sm:grid-cols-[repeat(8,minmax(0,1.875rem))] max-sm:gap-1">
     {[...stacks]
       .sort((a, b) => SKILL_ORDER.indexOf(a) - SKILL_ORDER.indexOf(b))
       .map((stack, index) => (
         <li key={index}>
           <Tooltip>
-            <TooltipTrigger>
-              <div className="pinned:p-1.5 border p-2">
+            <TooltipTrigger className="max-sm:block max-sm:w-full">
+              <div className="pinned:p-1.5 border p-2 max-sm:flex max-sm:aspect-square max-sm:items-center max-sm:justify-center max-sm:p-0">
                 <img
                   src={stack.icon}
                   alt={stack.name}
@@ -465,10 +466,10 @@ const ProjectCard = ({ project }: { project: (typeof PROJECTS)[number] }) => {
         <CardTitle>
           <h3>{project.title}</h3>
         </CardTitle>
-        <CardDescription>
+        <CardDescription className="max-sm:col-span-full">
           <p>{project.alter[lang]}</p>
         </CardDescription>
-        <CardAction>
+        <CardAction className="max-sm:row-end-2">
           {project.link ? (
             <a
               href={project.link}
@@ -507,7 +508,8 @@ const ProjectCard = ({ project }: { project: (typeof PROJECTS)[number] }) => {
         )}
       </CardContent>
 
-      <CardFooter>
+      {/* the phone row makes every card as tall as the longest: keep the icons at the bottom edge */}
+      <CardFooter className="max-sm:mt-auto">
         <Stacks stacks={project.stacks} />
       </CardFooter>
     </Card>
