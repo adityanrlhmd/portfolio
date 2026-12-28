@@ -42,6 +42,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --text-color-primary: var(--primary-text);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -84,6 +85,8 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.147 0.004 49.25);
   --primary: oklch(0.841 0.238 128.85);
+  /* the lime is a fill colour: as text on white it's unreadable, so text gets a darker green */
+  --primary-text: oklch(0.532 0.157 131.589);
   --primary-foreground: oklch(0.405 0.101 131.063);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
@@ -121,6 +124,7 @@
   --popover: oklch(0.216 0.006 56.043);
   --popover-foreground: oklch(0.985 0.001 106.423);
   --primary: oklch(0.768 0.233 130.85);
+  --primary-text: var(--primary);
   --primary-foreground: oklch(0.405 0.101 131.063);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
@@ -326,7 +330,104 @@
   }
 }
 
-/* "5⁺ Years": the outlined text lags behind the page scroll while the number runs ahead */
+/* "How I work": the steps light up as the page scrolls. Stacked, each step follows its own
+   position; in a row they follow the section's, left to right; and where the screen is tall
+   enough the row is pinned while that happens (the last rules of this block) */
+.story {
+  view-timeline: --story block;
+  view-timeline-inset: var(--header-height) 0px;
+}
+
+.story-step {
+  view-timeline: --step block;
+}
+
+.story-number {
+  -webkit-text-stroke: 1.5px var(--primary-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .story-step,
+    .story-number {
+      animation: story-step linear both;
+      animation-timeline: --step;
+      animation-range: cover 15% cover 40%;
+    }
+
+    .story-number {
+      animation-name: story-number;
+    }
+
+    @media (min-width: 64rem) {
+      /* --i is the step's index (0-4). Step 1 lights up as the row scrolls in, then the marker
+         leaves it and reaches each next step just as that one finishes lighting up */
+      .story-step,
+      .story-number {
+        animation-timeline: --story;
+        animation-range: cover calc(30% + var(--i) * 9%) cover
+          calc(38% + var(--i) * 9%);
+      }
+
+      .story-fill {
+        animation: story-fill linear both;
+        animation-timeline: --story;
+        animation-range: cover 38% cover 74%;
+      }
+    }
+  }
+}
+
+/* pinned: the wrapper is one viewport taller than its sticky frame. That extra scroll carries
+   the marker along the track, and each step lights up as the marker arrives */
+.story {
+  @variant pinned {
+    height: calc(200svh - var(--header-height));
+  }
+}
+
+.story-fill {
+  @variant pinned {
+    /* done at 85%, so the last step stays lit for a moment before the frame lets go */
+    animation-range: contain 0% contain 85%;
+  }
+}
+
+/* the marker reaches step i a quarter of its run after the last */
+.story-step,
+.story-number {
+  @variant pinned {
+    animation-range: contain calc(var(--i) * 21.25% - 6%) contain
+      calc(var(--i) * 21.25%);
+  }
+}
+
+/* starts with only the marker (0.75rem wide) showing */
+@keyframes story-fill {
+  from {
+    transform: translateX(calc(-100% + 0.75rem));
+  }
+}
+
+@keyframes story-step {
+  from {
+    opacity: 0.4;
+  }
+}
+
+/* outlined until its step is reached */
+@keyframes story-number {
+  from {
+    color: transparent;
+  }
+}
+
+/* "5⁺ Years" sits on the primary colour in both themes, so its ink is always the dark one */
+.years {
+  --foreground: oklch(0.147 0.004 49.25);
+}
+
+/* the outlined text lags behind the page scroll while the number runs ahead */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .years {
@@ -340,8 +441,9 @@
     .years-backdrop {
       --shift: -5rem;
     }
+    /* less than the gap to the heading below, so the number never runs into it */
     .years-number {
-      --shift: 4rem;
+      --shift: 2rem;
     }
   }
 }

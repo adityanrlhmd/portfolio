@@ -1,25 +1,24 @@
-import { RiDownloadLine } from '@remixicon/react';
 import AutoScroll from 'embla-carousel-auto-scroll';
-import { toast } from 'sonner';
 
 import { Suspense, lazy, useEffect, useState } from 'react';
 
+import { CvButton } from '@/components/cv-button';
 import { GridBeam } from '@/components/grid-beam';
 import { useLang } from '@/components/language-provider';
+import { ShinyText } from '@/components/shiny-text';
 import { TextType } from '@/components/text-type';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel';
-import { Spinner } from '@/components/ui/spinner';
 
 import { useMediaQuery } from '@/hooks/use-media-query';
 
-import { ADITYA_RESUME } from '@/lib/aditya';
 import { SKILLS } from '@/lib/config';
+import { highlight } from '@/lib/highlight';
 import { translations } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
@@ -30,30 +29,24 @@ const Lanyard = lazy(() =>
 
 const T = translations(
   {
-    headlines: [
+    headline: 'A **software engineer** who keeps it simple',
+    typed: [
       'Welcome to **my digital space**',
-      'A **software engineer** who sweats the details',
-      'Turning messy business logic into **simple UIs**',
-      "Let's **build something** together",
+      '5+ years building **web and mobile products**',
     ],
     intro:
       'I build web and mobile apps for government, banking, and enterprise products. I like owning a feature from the first discussion all the way to production, and keeping big codebases tidy enough that the next person can work on them without guessing.',
     connect: "Let's Connect",
-    resume: 'My Resume',
-    resumeFailed: "Couldn't create the CV. Please try again.",
   },
   {
-    headlines: [
+    headline: '**Software engineer** yang ubah ribet jadi simpel',
+    typed: [
       'Selamat datang di **ruang digitalku**',
-      '**Software engineer** yang rewel soal detail',
-      'Bikin logika bisnis yang ruwet jadi **UI yang simpel**',
-      'Yuk **bikin sesuatu** bareng',
+      '5+ tahun bikin **produk web dan mobile**',
     ],
     intro:
       'Bikin aplikasi web dan mobile buat produk pemerintahan, perbankan, dan enterprise. Paling senang pegang satu fitur dari diskusi awal sampai rilis, sambil jaga codebase besar tetap rapi biar developer berikutnya nggak perlu nebak-nebak.',
     connect: 'Yuk Ngobrol',
-    resume: 'Download CV',
-    resumeFailed: 'Gagal bikin CV. Coba lagi ya.',
   }
 );
 
@@ -61,7 +54,6 @@ const Hero = () => {
   const isLarge = useMediaQuery('(min-width: 1024px)');
   const { lang } = useLang();
   const t = T[lang];
-  const [downloading, setDownloading] = useState(false);
   // start fetching the 3D card once the page has painted, so it doesn't compete with the first render
   const [show3d, setShow3d] = useState(false);
 
@@ -73,24 +65,11 @@ const Hero = () => {
     return () => cic(id);
   }, []);
 
-  const downloadCv = async () => {
-    setDownloading(true);
-    try {
-      // the PDF library only loads when someone actually asks for the CV
-      const { downloadResume } = await import('@/pages/resume/download');
-      await downloadResume(ADITYA_RESUME);
-    } catch {
-      toast.error(t.resumeFailed);
-    } finally {
-      setDownloading(false);
-    }
-  };
-
   return (
     <section id="home" className="scroll-mt-(--header-height)">
       <GridBeam>
         <div className="container flex flex-col items-center gap-8 lg:flex-row">
-          <div className="h-125 w-full lg:h-[calc(100vh-var(--header-height)-var(--announcement-height)-5rem)] lg:w-1/3">
+          <div className="h-72 w-full md:h-125 lg:h-[calc(100vh-var(--header-height)-var(--announcement-height)-5rem)] lg:w-1/3">
             <Suspense>
               {/* key remounts the canvas, since the camera is only read on mount */}
               {show3d && (
@@ -103,24 +82,45 @@ const Hero = () => {
             </Suspense>
           </div>
 
-          <div className="z-10 w-full space-y-4 pt-0 lg:w-2/3 lg:p-0">
-            <TextType
-              // starts typing over in the new language instead of mixing the two
-              key={lang}
-              text={t.headlines}
-              typingSpeed={75}
-              pauseDuration={1500}
-              showCursor
-              cursorCharacter="_"
-              deletingSpeed={50}
-              variableSpeed={{ min: 60, max: 120 }}
-              cursorBlinkDuration={0.5}
-              className="text-3xl font-bold lg:text-6xl"
-              pauseWhenHidden
-            />
-            <h1 className="sr-only">Aditya Hamda, software engineer</h1>
+          <div className="@container z-10 w-full space-y-4 pt-0 lg:w-2/3 lg:p-0">
+            <h1>
+              <ShinyText
+                text={
+                  <>
+                    <span aria-hidden>⚡︎ </span>Aditya Hamda
+                  </>
+                }
+                color="var(--primary-text)"
+                className="text-primary font-bold"
+              />
+              <span className="sr-only">, software engineer</span>
+            </h1>
+            <div className="space-y-2">
+              {/* sized from the column so the longest line (22 characters in both languages)
+                  always fits: two lines at any width, never a word left alone on a third */}
+              <p className="text-[length:min(5rem,100cqw/13)] leading-[1.1] font-bold tracking-tight">
+                {highlight(t.headline)}
+              </p>
+              {/* phones keep room for two lines, since the longer sentence wraps there:
+                  without it the text below would jump up and down as it types */}
+              <div className="text-muted-foreground min-h-[2lh] text-sm sm:min-h-0 lg:text-base">
+                <TextType
+                  // starts typing over in the new language instead of mixing the two
+                  key={lang}
+                  text={t.typed}
+                  typingSpeed={75}
+                  pauseDuration={1500}
+                  showCursor
+                  cursorCharacter="_"
+                  deletingSpeed={50}
+                  variableSpeed={{ min: 60, max: 120 }}
+                  cursorBlinkDuration={0.5}
+                  pauseWhenHidden
+                />
+              </div>
+            </div>
 
-            <p className="text-muted-foreground text-sm sm:text-base lg:text-lg">
+            <p className="text-muted-foreground font-sans text-sm sm:text-base lg:text-lg">
               {t.intro}
             </p>
 
@@ -138,17 +138,7 @@ const Hero = () => {
               >
                 <span>{t.connect}</span>
               </a>
-              <Button
-                type="button"
-                variant="outline"
-                size="lg"
-                className="h-12 px-4 text-sm/relaxed"
-                disabled={downloading}
-                onClick={downloadCv}
-              >
-                {downloading ? <Spinner /> : <RiDownloadLine />}
-                {t.resume}
-              </Button>
+              <CvButton />
             </div>
           </div>
         </div>

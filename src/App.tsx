@@ -43,7 +43,7 @@ const TOOL_PAGES: Record<
   '/tools/salary': <SalaryPage />,
 };
 
-// Below the fold, so their code (the contact form's zod/emailjs, motion) stays out of the first load
+// Below the fold, so their code (motion and the rest) stays out of the first load
 const Experience = lazy(() => import('@/sections/experience'));
 const Projects = lazy(() => import('@/sections/projects'));
 const Contact = lazy(() => import('@/sections/contact'));

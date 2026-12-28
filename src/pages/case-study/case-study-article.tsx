@@ -72,7 +72,7 @@ export const CaseStudyArticle = ({
         <h1 className="text-3xl font-bold lg:text-4xl lg:leading-tight">
           {t.title}
         </h1>
-        <p className="text-muted-foreground">{t.lead}</p>
+        <p className="text-muted-foreground font-sans">{t.lead}</p>
         <dl className="grid gap-2 border-y py-4 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6">
           {t.facts.map(([label, value]) => (
             <Fragment key={label}>
@@ -91,7 +91,7 @@ export const CaseStudyArticle = ({
           <h2 className="text-xl font-bold">{section.title}</h2>
           {section.paragraphs.map((paragraph, i) => (
             <Fragment key={i}>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground font-sans leading-relaxed">
                 {rich(paragraph)}
               </p>
               {i === 0 && section.code && (
@@ -102,7 +102,7 @@ export const CaseStudyArticle = ({
             </Fragment>
           ))}
           {section.list && (
-            <ul className="text-muted-foreground list-disc space-y-2 pl-5 leading-relaxed">
+            <ul className="text-muted-foreground list-disc space-y-2 pl-5 font-sans leading-relaxed">
               {section.list.map((item, i) => (
                 <li key={i}>{rich(item)}</li>
               ))}

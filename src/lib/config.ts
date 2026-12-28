@@ -29,10 +29,14 @@ import jestIcon from '@/assets/skills/jest.svg';
 import mongodbIcon from '@/assets/skills/mongodb.svg';
 import moralisIcon from '@/assets/skills/moralis.svg';
 import mysqlIcon from '@/assets/skills/mysql.svg';
+import nextintlIcon from '@/assets/skills/next-intl.svg';
 import nextjsIcon from '@/assets/skills/nextjs.svg';
 import nodejsIcon from '@/assets/skills/nodejs.svg';
+import nuqsIcon from '@/assets/skills/nuqs.svg';
+import reacthookformIcon from '@/assets/skills/react-hook-form.svg';
 import reactpdfIcon from '@/assets/skills/react-pdf.svg';
 import reactIcon from '@/assets/skills/react.svg';
+import rechartsIcon from '@/assets/skills/recharts.svg';
 import reduxIcon from '@/assets/skills/redux.svg';
 import shadcnIcon from '@/assets/skills/shadcn-ui.svg';
 import socketioIcon from '@/assets/skills/socket-io.svg';
@@ -45,11 +49,11 @@ import tanstackIcon from '@/assets/skills/tanstack.svg';
 import testinglibraryIcon from '@/assets/skills/testing-library.svg';
 import turborepoIcon from '@/assets/skills/turborepo.svg';
 import typescriptIcon from '@/assets/skills/typescript.svg';
+import unleashIcon from '@/assets/skills/unleash.svg';
 import vercelIcon from '@/assets/skills/vercel.svg';
 import viteIcon from '@/assets/skills/vite.svg';
 import vitestIcon from '@/assets/skills/vitest.svg';
 import vueIcon from '@/assets/skills/vue.svg';
-import web3Icon from '@/assets/skills/web-3.svg';
 import zodIcon from '@/assets/skills/zod.svg';
 import zustandIcon from '@/assets/skills/zustand.svg';
 
@@ -73,6 +77,12 @@ export const SKILLS = {
   graphql: { name: 'GraphQL', icon: graphqlIcon, inverted: false },
   apollo: { name: 'Apollo Client', icon: apolloIcon, inverted: true },
   zod: { name: 'Zod', icon: zodIcon, inverted: false },
+  'react-hook-form': {
+    name: 'React Hook Form',
+    icon: reacthookformIcon,
+    inverted: false,
+  },
+  nuqs: { name: 'nuqs', icon: nuqsIcon, inverted: true },
   'socket-io': { name: 'Socket.io', icon: socketioIcon, inverted: true },
   // UI & styling
   tailwindcss: { name: 'Tailwind CSS', icon: tailwindIcon, inverted: false },
@@ -83,8 +93,10 @@ export const SKILLS = {
     icon: framermotionIcon,
     inverted: false,
   },
+  recharts: { name: 'Recharts', icon: rechartsIcon, inverted: false },
   'react-pdf': { name: 'React PDF', icon: reactpdfIcon, inverted: false },
   'google-maps': { name: 'Google Maps', icon: googlemapsIcon, inverted: false },
+  'next-intl': { name: 'next-intl', icon: nextintlIcon, inverted: true },
   // Testing & quality
   vitest: { name: 'Vitest', icon: vitestIcon, inverted: false },
   jest: { name: 'Jest', icon: jestIcon, inverted: false },
@@ -103,17 +115,23 @@ export const SKILLS = {
   mysql: { name: 'MySQL', icon: mysqlIcon, inverted: false },
   directus: { name: 'Directus', icon: directusIcon, inverted: false },
   'indexed-db': { name: 'IndexedDB', icon: indexeddbIcon, inverted: true },
-  // Web3
-  web3: { name: 'Web3', icon: web3Icon, inverted: false },
+  // Blockchain
   moralis: { name: 'Moralis', icon: moralisIcon, inverted: false },
   // Tooling & deploy
   git: { name: 'Git', icon: gitIcon, inverted: false },
   vite: { name: 'Vite', icon: viteIcon, inverted: false },
   turborepo: { name: 'Turborepo', icon: turborepoIcon, inverted: true },
+  unleash: { name: 'Unleash', icon: unleashIcon, inverted: false },
   vercel: { name: 'Vercel', icon: vercelIcon, inverted: true },
   // Keep this skills in the last
   html: { name: 'HTML', icon: htmlIcon, inverted: false },
   css: { name: 'CSS', icon: cssIcon, inverted: false },
+};
+
+// profile links, shared by the footer and the contact section
+export const SOCIALS = {
+  github: 'https://github.com/adityanrlhmd',
+  linkedin: 'https://www.linkedin.com/in/adityanurulhamda',
 };
 
 // titles in both languages, picked with the site language (see useLang)

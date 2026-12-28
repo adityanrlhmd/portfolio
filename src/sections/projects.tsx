@@ -18,6 +18,12 @@ import saku from '@/assets/projects/saku.jpg';
 import { useLang } from '@/components/language-provider';
 import { ShinyText } from '@/components/shiny-text';
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import {
   Card,
   CardAction,
   CardContent,
@@ -40,6 +46,7 @@ import { cn } from '@/lib/utils';
 // stacks render in the same group order as SKILLS in config
 const SKILL_ORDER = Object.values(SKILLS);
 
+// These get a card each, in a row that scrolls sideways on large screens
 const PROJECTS = [
   {
     title: 'Saku',
@@ -66,6 +73,10 @@ const PROJECTS = [
       SKILLS.typescript,
       SKILLS.tanstack,
       SKILLS.zod,
+      SKILLS['react-hook-form'],
+      SKILLS.nuqs,
+      SKILLS.recharts,
+      SKILLS['next-intl'],
       SKILLS.supabase,
       SKILLS.vitest,
       SKILLS.jest,
@@ -208,13 +219,16 @@ const PROJECTS = [
       SKILLS.git,
     ],
   },
+];
+
+// Older work: listed as rows, and the screenshot only loads once a row is opened
+const MORE_PROJECTS = [
   {
     title: 'eDOT Chat (Desktop)',
     alter: { en: 'Company Platform', id: 'Platform Perusahaan' },
     category: 'Web',
     image: edotChat,
     imageSize: [1176, 576],
-    img_padding: true,
     description: {
       en: 'An internal chat app, so companies can keep work conversations in their own tool. Socket.io keeps messages in sync, IndexedDB stores chats locally, and TanStack Query handles caching, so even long histories open quickly.',
       id: 'Aplikasi chat internal, biar perusahaan bisa nyimpen obrolan kerja di tool mereka sendiri. Socket.io jaga pesan tetap sinkron, IndexedDB nyimpen chat secara lokal, dan TanStack Query ngurus caching, jadi riwayat yang panjang pun kebuka cepat.',
@@ -236,7 +250,6 @@ const PROJECTS = [
     category: 'Web',
     image: edotLP,
     imageSize: [1600, 915],
-    img_padding: true,
     description: {
       en: 'The eDOT company site, where marketing needed to publish and tune content for search without waiting on developers. I connected it to Directus as a headless CMS so the SEO team can do that on their own, with Next.js keeping pages fast.',
       id: 'Situs perusahaan eDOT, tempat tim marketing perlu publish dan ngoptimasi konten buat mesin pencari tanpa nunggu developer. Aku nyambungin ke Directus sebagai headless CMS biar tim SEO bisa ngerjain sendiri, dengan Next.js yang jaga halamannya tetap cepat.',
@@ -337,22 +350,16 @@ const PROJECTS = [
   },
   {
     title: 'Cuan TV',
-    alter: { en: 'Web3 Video Platform', id: 'Platform Video Web3' },
+    alter: { en: 'Blockchain Video Platform', id: 'Platform Video Blockchain' },
     category: 'Mobile',
     image: cuantv,
     imageSize: [1600, 965],
     description: {
-      en: "Brings the project's video content and Web3 assets together in one mobile app, so users don't need a separate wallet site. Built with React Native for Android and iOS, using Moralis and Web3 for the blockchain side.",
-      id: 'Nyatuin konten video dan aset Web3 proyeknya dalam satu aplikasi mobile, jadi user nggak perlu situs wallet terpisah. Dibangun pakai React Native buat Android dan iOS, dengan Moralis dan Web3 buat sisi blockchain-nya.',
+      en: "Brings the project's video content and digital assets together in one mobile app, so users don't need a separate wallet site. Built with React Native for Android and iOS, using Moralis for the blockchain side.",
+      id: 'Nyatuin konten video dan aset digital proyeknya dalam satu aplikasi mobile, jadi user nggak perlu situs wallet terpisah. Dibangun pakai React Native buat Android dan iOS, dengan Moralis buat sisi blockchain-nya.',
     },
     link: 'https://play.google.com/store/apps/details?id=com.leslarmetaverse.cuantv&pli=1',
-    stacks: [
-      SKILLS['react-native'],
-      SKILLS.expo,
-      SKILLS.moralis,
-      SKILLS.web3,
-      SKILLS.git,
-    ],
+    stacks: [SKILLS['react-native'], SKILLS.expo, SKILLS.moralis, SKILLS.git],
   },
   {
     title: 'Leslar Metaverse',
@@ -361,17 +368,11 @@ const PROJECTS = [
     image: leslar,
     imageSize: [1600, 965],
     description: {
-      en: 'The main entry point into a blockchain project, where users go from reading about it to actually using it. I used Web3 and Moralis to connect the smart contracts to the UI.',
-      id: 'Pintu masuk utama ke proyek blockchain, tempat user beralih dari sekadar baca-baca jadi beneran pakai. Aku pakai Web3 dan Moralis buat nyambungin smart contract ke UI.',
+      en: 'The main entry point into a blockchain project, where users go from reading about it to actually using it. I used Moralis to connect the smart contracts to the UI.',
+      id: 'Pintu masuk utama ke proyek blockchain, tempat user beralih dari sekadar baca-baca jadi beneran pakai. Aku pakai Moralis buat nyambungin smart contract ke UI.',
     },
     link: 'https://www.leslarmetaverse.com',
-    stacks: [
-      SKILLS['next-js'],
-      SKILLS.tailwindcss,
-      SKILLS.moralis,
-      SKILLS.web3,
-      SKILLS.git,
-    ],
+    stacks: [SKILLS['next-js'], SKILLS.tailwindcss, SKILLS.moralis, SKILLS.git],
   },
 ];
 
@@ -384,6 +385,9 @@ const T = translations(
     newTab: 'opens in a new tab',
     caseStudy: 'Read the case study →',
     soon: 'coming soon',
+    more: 'More projects',
+    moreIntro: 'Earlier work, in short. Open one for the details.',
+    open: 'Open project',
   },
   {
     eyebrow: '⚡︎ Karya Pilihan',
@@ -393,7 +397,40 @@ const T = translations(
     newTab: 'buka di tab baru',
     caseStudy: 'Baca studi kasusnya →',
     soon: 'segera hadir',
+    more: 'Proyek lainnya',
+    moreIntro: 'Kerjaan sebelumnya, versi singkat. Klik buat lihat detailnya.',
+    open: 'Buka proyek',
   }
+);
+
+const Stacks = ({ stacks }: { stacks: (typeof SKILL_ORDER)[number][] }) => (
+  <ul className="pinned:gap-1.5 flex flex-wrap gap-2">
+    {[...stacks]
+      .sort((a, b) => SKILL_ORDER.indexOf(a) - SKILL_ORDER.indexOf(b))
+      .map((stack, index) => (
+        <li key={index}>
+          <Tooltip>
+            <TooltipTrigger>
+              <div className="pinned:p-1.5 border p-2">
+                <img
+                  src={stack.icon}
+                  alt={stack.name}
+                  loading="lazy"
+                  title={stack.name}
+                  className={cn(
+                    'size-4 object-contain sm:size-6 pinned:size-4',
+                    stack.inverted && 'dark:invert'
+                  )}
+                />
+              </div>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>{stack.name}</p>
+            </TooltipContent>
+          </Tooltip>
+        </li>
+      ))}
+  </ul>
 );
 
 const ProjectCard = ({ project }: { project: (typeof PROJECTS)[number] }) => {
@@ -429,7 +466,7 @@ const ProjectCard = ({ project }: { project: (typeof PROJECTS)[number] }) => {
         <CardDescription>
           <p>{project.alter[lang]}</p>
         </CardDescription>
-        <CardAction className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
+        <CardAction>
           {project.link ? (
             <a
               href={project.link}
@@ -444,19 +481,20 @@ const ProjectCard = ({ project }: { project: (typeof PROJECTS)[number] }) => {
           ) : (
             <span className="text-xs">{project.category}</span>
           )}
-          {project.soon && (
-            <span className="text-muted-foreground text-xs">
-              {project.soon}{' '}
-              <span className="border-primary/40 bg-primary/10 text-primary border px-1.5 py-0.5">
-                {t.soon}
-              </span>
-            </span>
-          )}
         </CardAction>
+        {/* on a row of its own: next to the link it took the width the title needs on phones */}
+        {project.soon && (
+          <span className="text-muted-foreground col-span-full mt-1 text-xs">
+            {project.soon}{' '}
+            <span className="border-primary/40 bg-primary/10 text-primary border px-1.5 py-0.5">
+              {t.soon}
+            </span>
+          </span>
+        )}
       </CardHeader>
 
       <CardContent className="text-muted-foreground space-y-3">
-        <p>{project.description[lang]}</p>
+        <p className="font-sans">{project.description[lang]}</p>
         {project.caseStudy && (
           <a
             href={project.caseStudy}
@@ -468,40 +506,11 @@ const ProjectCard = ({ project }: { project: (typeof PROJECTS)[number] }) => {
       </CardContent>
 
       <CardFooter>
-        <ul className="pinned:gap-1.5 flex flex-wrap gap-2">
-          {[...project.stacks]
-            .sort((a, b) => SKILL_ORDER.indexOf(a) - SKILL_ORDER.indexOf(b))
-            .map((stack, index) => (
-              <li key={index}>
-                <Tooltip>
-                  <TooltipTrigger>
-                    <div className="pinned:p-1.5 border p-2">
-                      <img
-                        src={stack.icon}
-                        alt={stack.name}
-                        loading="lazy"
-                        title={stack.name}
-                        className={cn(
-                          'size-4 object-contain sm:size-6 pinned:size-4',
-                          stack.inverted && 'dark:invert'
-                        )}
-                      />
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>{stack.name}</p>
-                  </TooltipContent>
-                </Tooltip>
-              </li>
-            ))}
-        </ul>
+        <Stacks stacks={project.stacks} />
       </CardFooter>
     </Card>
   );
 };
-
-// These scroll sideways on large screens; the rest stay in the grid, or the section gets too long
-const FEATURED = 6;
 
 // Page scroll moves the pinned row, so the browser can't bring an off-screen card into view
 // for keyboard users: scroll the page to where that card is showing
@@ -535,7 +544,7 @@ const Projects = () => {
         <div className="@container">
           <div
             className="projects-pin"
-            style={{ '--cards': FEATURED } as React.CSSProperties}
+            style={{ '--cards': PROJECTS.length } as React.CSSProperties}
             onFocus={showFocusedCard}
           >
             <div className="pinned:sticky pinned:top-(--header-height) pinned:flex pinned:h-[calc(100svh-var(--header-height))] pinned:flex-col pinned:justify-center pinned:gap-6 pinned:py-6 pinned:space-y-0 space-y-10">
@@ -544,7 +553,7 @@ const Projects = () => {
                   text={t.eyebrow}
                   speed={2}
                   delay={0}
-                  color="var(--primary)"
+                  color="var(--primary-text)"
                   shineColor="#ffffff"
                   spread={120}
                   direction="left"
@@ -556,23 +565,87 @@ const Projects = () => {
                 <h2 className="text-4xl font-bold lg:text-5xl lg:leading-tight">
                   {t.title}
                 </h2>
-                <p className="text-muted-foreground text-sm md:text-base">
+                <p className="text-muted-foreground font-sans text-sm md:text-base">
                   {t.intro}
                 </p>
               </div>
 
-              <div className="projects-track group/grid pinned:flex pinned:w-max pinned:*:w-(--card-width) pinned:*:shrink-0 grid min-h-0 grid-cols-1 gap-4 md:grid-cols-2">
-                {PROJECTS.slice(0, FEATURED).map(project => (
+              {/* on phones the cards sit in one row that swipes sideways, out to the screen edges
+                  (-mx-4 undoes the container padding) so the next card shows it's there.
+                  The cards skip their fade-up there (opacity-100!, translate-none!): one that is
+                  clipped by the row never counts as scrolled into view, so it would stay hidden */}
+              <div className="projects-track group/grid pinned:flex pinned:w-max pinned:*:w-(--card-width) pinned:*:shrink-0 grid min-h-0 grid-cols-1 gap-4 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:*:w-[85%] max-sm:*:shrink-0 max-sm:*:translate-none! max-sm:*:snap-start max-sm:*:opacity-100! md:grid-cols-2">
+                {PROJECTS.map(project => (
                   <ProjectCard key={project.title} project={project} />
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="group/grid mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {PROJECTS.slice(FEATURED).map(project => (
-              <ProjectCard key={project.title} project={project} />
-            ))}
+          {/* same layout as the experience list: a sticky title beside rows that open */}
+          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-5">
+            <div className="relative md:col-span-2">
+              <div className="sticky top-[calc(var(--header-height)+2rem)] space-y-4">
+                <h3 className="text-3xl font-bold lg:text-4xl">{t.more}</h3>
+                <p className="text-muted-foreground font-sans text-sm md:text-base">
+                  {t.moreIntro}
+                </p>
+              </div>
+            </div>
+
+            <div className="md:col-span-3">
+              <Accordion>
+                {MORE_PROJECTS.map(project => (
+                  <AccordionItem
+                    key={project.title}
+                    ref={reveal}
+                    value={project.title}
+                  >
+                    <AccordionTrigger hideArrow className="items-end">
+                      <div className="flex flex-col text-base">
+                        {project.title}
+                        <span className="text-muted-foreground text-xs">
+                          {project.alter[lang]}
+                        </span>
+                      </div>
+
+                      <span className="text-muted-foreground whitespace-nowrap">
+                        {project.category}
+                      </span>
+                    </AccordionTrigger>
+
+                    <AccordionContent>
+                      <div className="space-y-4">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          width={project.imageSize[0]}
+                          height={project.imageSize[1]}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-auto w-full border"
+                        />
+                        <p className="text-muted-foreground font-sans">
+                          {project.description[lang]}
+                        </p>
+                        <Stacks stacks={project.stacks} />
+                        {project.link && (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${t.open}: ${project.title} (${t.newTab})`}
+                            className="text-primary inline-flex items-center gap-2 font-medium hover:underline"
+                          >
+                            {t.open} <RiExternalLinkLine size={16} />
+                          </a>
+                        )}
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
           </div>
         </div>
       </div>

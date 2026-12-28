@@ -12,6 +12,8 @@ import { EXPERIENCES } from '@/lib/aditya';
 import { translations } from '@/lib/i18n';
 import { reveal } from '@/lib/reveal';
 
+import Process from './process';
+
 const T = translations(
   {
     eyebrow: '⚡︎ Work History',
@@ -40,7 +42,7 @@ const Experience = () => {
   return (
     <section
       id="experience"
-      className="scroll-mt-(--header-height) space-y-10 border-b py-16"
+      className="scroll-mt-(--header-height) space-y-16 pt-16"
     >
       <div className="container grid grid-cols-1 gap-6 md:grid-cols-5">
         <div className="relative md:col-span-2">
@@ -49,7 +51,7 @@ const Experience = () => {
               text={t.eyebrow}
               speed={2}
               delay={0}
-              color="var(--primary)"
+              color="var(--primary-text)"
               shineColor="#ffffff"
               spread={120}
               direction="left"
@@ -59,7 +61,7 @@ const Experience = () => {
               className="text-primary font-bold"
             />
             <h2 className="text-4xl font-bold lg:text-5xl">{t.title}</h2>
-            <p className="text-muted-foreground text-sm md:text-base">
+            <p className="text-muted-foreground font-sans text-sm md:text-base">
               {t.intro}
             </p>
           </div>
@@ -83,7 +85,7 @@ const Experience = () => {
                 </AccordionTrigger>
 
                 <AccordionContent>
-                  <ul className="text-muted-foreground list-disc space-y-2 pl-4">
+                  <ul className="text-muted-foreground list-disc space-y-2 pl-4 font-sans">
                     {exp.jobdesc[lang].map((desc, index) => (
                       <li key={index}>{desc}</li>
                     ))}
@@ -95,9 +97,12 @@ const Experience = () => {
         </div>
       </div>
 
-      <div className="years flex flex-col space-y-2 text-center">
+      <Process />
+
+      {/* the one coloured band on the page; index.css turns --foreground into dark ink in here.
+          overflow-clip keeps the drifting backdrop inside the band */}
+      <div className="years bg-primary text-foreground flex flex-col space-y-12 overflow-clip py-24 text-center">
         <div className="relative">
-          {/* it drifts over the last job row, so it must not take its clicks */}
           <div className="years-backdrop pointer-events-none">
             <ScrollVelocity
               texts={['DEVELOPMENT • ARCHITECTURE • INTERFACE •']}
@@ -109,29 +114,29 @@ const Experience = () => {
             />
           </div>
 
-          <div className="years-number absolute top-1/2 left-1/2 z-10 -translate-x-1/2 translate-y-[-45%]">
+          <div className="years-number absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
             <ShinyText
               text="5⁺"
               speed={2}
               delay={0}
-              color="var(--primary)"
+              color="var(--foreground)"
               shineColor="#ffffff"
               spread={120}
               direction="left"
               yoyo={false}
               pauseOnHover={false}
               disabled={false}
-              className="text-primary text-[8rem] font-bold md:text-[10rem]"
+              className="text-[13rem] leading-none font-bold md:text-[18rem]"
             />
           </div>
         </div>
 
         <div className="relative container max-w-4xl space-y-4">
-          <h3 className="text-3xl font-bold md:text-4xl">
+          <h3 className="text-3xl font-bold md:text-5xl md:leading-tight">
             <span className="sr-only">5⁺</span> {t.years}
           </h3>
 
-          <p className="text-muted-foreground text-sm md:text-base">
+          <p className="font-sans text-sm text-balance md:text-lg">
             {t.summary}
           </p>
         </div>

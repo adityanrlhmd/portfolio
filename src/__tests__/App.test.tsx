@@ -43,7 +43,9 @@ describe('App', () => {
       screen.queryByRole('link', { name: 'Experience' })
     ).not.toBeInTheDocument();
     expect(screen.getByText(/Copyright ©/)).toBeInTheDocument();
-    expect(screen.queryByText('Navigate')).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole('contentinfo')).queryByRole('navigation')
+    ).not.toBeInTheDocument();
   });
 
   it('serves the cover letter tool at /cover-letter', async () => {
@@ -240,7 +242,9 @@ describe('App', () => {
     expect(
       screen.getByRole('link', { name: /Try the builder/ })
     ).toHaveAttribute('href', '/tools/resume');
-    expect(screen.queryByText('Navigate')).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole('contentinfo')).queryByRole('navigation')
+    ).not.toBeInTheDocument();
   });
 
   it('switches the site to Indonesian and remembers it', async () => {
@@ -263,11 +267,54 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
+  it('walks through the five steps from first discussion to production, in order', async () => {
+    render(<App />);
+    const title = await screen.findByRole('heading', {
+      name: 'From first discussion to production',
+    });
+    const steps = within(title.closest('.story') as HTMLElement)
+      .getAllByRole('heading', { level: 4 })
+      .map(step => step.textContent);
+    expect(steps).toEqual(['Discuss', 'Design', 'Build', 'Review', 'Ship']);
+  });
+
+  it('lists the older projects as rows that open to their details', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: /Phantom/ }));
+    expect(
+      await screen.findByRole('link', { name: /Open project: Phantom/ })
+    ).toHaveAttribute('href', 'https://phantomclub.id');
+  });
+
   it("downloads Aditya's CV from the hero", async () => {
     render(<App />);
-    await userEvent.click(screen.getByRole('button', { name: 'My Resume' }));
+    // the contact section has the same button
+    const hero = document.getElementById('home') as HTMLElement;
+    await userEvent.click(
+      within(hero).getByRole('button', { name: 'My Resume' })
+    );
     await waitFor(() =>
       expect(downloadResume).toHaveBeenCalledWith(ADITYA_RESUME)
     );
+  });
+
+  it('ends on the email address, with a button that copies it, and no contact form', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const contact = (
+      await screen.findByRole('heading', {
+        name: "Let's build something together",
+      })
+    ).closest('section') as HTMLElement;
+    expect(
+      within(contact).getByRole('link', { name: ADITYA_RESUME.email })
+    ).toHaveAttribute('href', `mailto:${ADITYA_RESUME.email}`);
+    expect(within(contact).queryByRole('textbox')).not.toBeInTheDocument();
+
+    await user.click(
+      within(contact).getByRole('button', { name: 'Copy email' })
+    );
+    expect(await navigator.clipboard.readText()).toBe(ADITYA_RESUME.email);
   });
 });

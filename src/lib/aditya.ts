@@ -110,16 +110,16 @@ export const EXPERIENCES = [
     role: 'Frontend Engineer',
     duration: { en: 'Aug 2022 - Mar 2023', id: 'Agu 2022 - Mar 2023' },
     location: 'Jakarta, Indonesia',
-    description: 'Blockchain and Web3 company.',
+    description: 'Blockchain company.',
     jobdesc: {
       en: [
         'Built web and mobile UIs with React, Next.js, and React Native (Expo), working closely with designers on consistency.',
-        'Integrated Moralis and Web3 for blockchain interactions and dApp features.',
+        'Integrated Moralis for blockchain interactions and dApp features.',
         'Designed GraphQL schemas, queries, and mutations backed by Node.js services.',
       ],
       id: [
         'Bangun tampilan web dan mobile pakai React, Next.js, dan React Native (Expo), kerja dekat sama desainer biar UI-nya tetap konsisten.',
-        'Integrasi Moralis dan Web3 buat interaksi blockchain dan fitur dApp.',
+        'Integrasi Moralis buat interaksi blockchain dan fitur dApp.',
         'Rancang schema, query, dan mutation GraphQL yang jalan di atas service Node.js.',
       ],
     },
@@ -178,7 +178,7 @@ export const ADITYA_RESUME: Resume = {
     'Backend & APIs: Node.js, Next.js Route Handlers, GraphQL, REST API, Supabase.',
     'Data & State: TanStack Query, Apollo Client, Redux, Zustand, Zod.',
     'Architecture & Testing: Monorepo (Turborepo), Micro Frontends (Next.js Multi-Zones), SSR, Feature Flags (Unleash, Firebase Remote Config), Vitest, Unit & Integration Testing.',
-    'Tools: Git, React PDF, Web3 (Moralis), AI-Assisted Development.',
+    'Tools: Git, React PDF, Moralis, AI-Assisted Development.',
   ].join('\n'),
   achievements:
     'Front End JavaScript – Studi Independen Bersertifikat Kampus Merdeka, Binar Academy (2022)',
