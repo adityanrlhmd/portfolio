@@ -15,15 +15,15 @@ import { encodeResume } from '@/lib/resume/embed';
 import { contactItems, skillLines, splitLines } from '@/lib/resume/format';
 import type { Resume } from '@/lib/resume/schema';
 
-const GRAY = '#8a8a8a';
+const GRAY = '#595959';
 
 // the PDF's own language, picked apart from the site's
 // eslint-disable-next-line react-refresh/only-export-components
 export const RESUME_PDF = translations(
   {
     title: 'Resume',
-    experience: 'Work Experiences',
-    education: 'Education Level',
+    experience: 'Work Experience',
+    education: 'Education',
     skills: 'Skills',
     achievements: 'Certifications & Achievements',
   },
@@ -202,6 +202,23 @@ export const ResumeDocument = ({
           </View>
         </View>
 
+        {skillList.length > 0 && (
+          <Section title={t.skills} style={skills.faded}>
+            <View style={s.entry}>
+              {skillList.map((skill, i) => (
+                <Bullet key={i}>
+                  {skill.category && (
+                    <>
+                      <Text style={s.bold}>{skill.category}</Text>:{' '}
+                    </>
+                  )}
+                  {skill.items}
+                </Bullet>
+              ))}
+            </View>
+          </Section>
+        )}
+
         {experiences.value.length > 0 && (
           <Section title={t.experience} style={experiences.faded}>
             {experiences.value.map((exp, i) => (
@@ -237,23 +254,6 @@ export const ResumeDocument = ({
                 {edu.degree && <Text style={s.italic}>{edu.degree}</Text>}
               </View>
             ))}
-          </Section>
-        )}
-
-        {skillList.length > 0 && (
-          <Section title={t.skills} style={skills.faded}>
-            <View style={s.entry}>
-              {skillList.map((skill, i) => (
-                <Bullet key={i}>
-                  {skill.category && (
-                    <>
-                      <Text style={s.bold}>{skill.category}</Text>:{' '}
-                    </>
-                  )}
-                  {skill.items}
-                </Bullet>
-              ))}
-            </View>
           </Section>
         )}
 
