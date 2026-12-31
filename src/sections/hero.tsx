@@ -33,9 +33,10 @@ const T = translations(
     typed: [
       'Welcome to **my digital space**',
       '5+ years building **web and mobile products**',
+      'At home in **frontend architecture** and **performance**',
     ],
     intro:
-      'I build web and mobile apps for government, banking, and enterprise products. I like owning a feature from the first discussion all the way to production, and keeping big codebases tidy enough that the next person can work on them without guessing.',
+      'I build web and mobile apps for government, banking, and enterprise products. Frontend architecture and performance are part of my everyday work: keeping big codebases tidy enough that the next person can work on them without guessing, and keeping pages fast as the product grows.',
     connect: "Let's Connect",
   },
   {
@@ -43,9 +44,10 @@ const T = translations(
     typed: [
       'Selamat datang di **ruang digitalku**',
       '5+ tahun bikin **produk web dan mobile**',
+      'Sehari-hari urus **arsitektur frontend** dan **performa**',
     ],
     intro:
-      'Bikin aplikasi web dan mobile buat produk pemerintahan, perbankan, dan enterprise. Paling senang pegang satu fitur dari diskusi awal sampai rilis, sambil jaga codebase besar tetap rapi biar developer berikutnya nggak perlu nebak-nebak.',
+      'Bikin aplikasi web dan mobile buat produk pemerintahan, perbankan, dan enterprise. Arsitektur frontend dan optimasi performa udah jadi kerjaan sehari-hari: jaga codebase besar tetap rapi biar developer berikutnya nggak perlu nebak-nebak, dan jaga halaman tetap cepat walau produknya makin besar.',
     connect: 'Yuk Ngobrol',
   }
 );
