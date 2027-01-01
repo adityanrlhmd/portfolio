@@ -56,14 +56,14 @@ export const ADITYA_COVER_LETTER: Omit<CoverLetter, 'date'> = {
   email: ADITYA_RESUME.email,
   phone: ADITYA_RESUME.phone,
   // the resume's "open to remote" note reads oddly in a letterhead; the closing says it instead
-  location: 'West Java, Indonesia',
+  location: 'Sukabumi, Indonesia',
   recipient: '',
   company: '',
   role: 'Software Engineer',
   body: [
     "I'm a Software Engineer focused on web and mobile, with 5+ years of building apps across React, Next.js, Vue.js, Angular, and React Native, and I pick up new stacks quickly. Frontend architecture and performance are part of my everyday work: at GovTech Procurement, I set up the foundation of a new app in a large monorepo and cut server load by moving data fetching on 8 order pages to the client. I also owned a document change flow on a national e-procurement platform end to end, and I'd love to bring that experience to your team.",
     'Along the way I set up a core banking frontend from scratch at Bank Jakarta, and built micro frontends, a document management system, and real-time chat at eDOT. I like owning features end to end, from the design handoff to the edge cases in production, and keeping big codebases easy for the next person to work on.',
-    "I'm based in West Java and open to remote work or relocation. I'd be glad to talk about how I can help. Thank you for your time and consideration.",
+    "I'm based in Sukabumi, Indonesia, and open to remote work or relocation. I'd be glad to talk about how I can help. Thank you for your time and consideration.",
   ].join('\n\n'),
 };
 

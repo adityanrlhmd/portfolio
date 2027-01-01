@@ -170,7 +170,7 @@ export const ADITYA_RESUME: Resume = {
   name: 'Aditya Nurul Hamda',
   phone: '+62 859 6108 2180',
   email: 'aditya.nrlhamda@gmail.com',
-  location: 'West Java, Indonesia (Open to Remote/Relocation)',
+  location: 'Sukabumi, Indonesia (Open to Remote/Relocation)',
   links: 'linkedin.com/in/adityanurulhamda\nadityahamda.vercel.app',
   summary:
     'Software Engineer focused on web and mobile, with 5+ years shipping products in government procurement, core banking, and enterprise platforms. Works across React, Next.js, Vue.js, Angular, and React Native, with a strong focus on frontend architecture (monorepos, micro frontends, feature-flagged releases) and performance optimization (data fetching, list virtualization, code-splitting). Picks up new stacks quickly and keeps large codebases maintainable for the next engineer.',
