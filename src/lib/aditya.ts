@@ -17,8 +17,8 @@ export const EXPERIENCES = [
         'Halved data requests on the order detail page (2 to 1 per load) by moving duplicate fetching from SSR to the client, a change that also removed server-side backend calls on 8 order pages.',
         'Virtualized long lists to keep pages fast with large data sets.',
         'Own a document change flow end to end, from scoping with PMs and backend to release, so users can preview changes before and after and get a generated letter.',
-        'Ship risky changes behind Unleash feature flags so they can be turned off without a redeploy, and remove each flag once it is stable (4 retired so far).',
-        'Replaced prop drilling of a large order object with narrowly typed props across 36 files, so each component only receives the data it needs.',
+        'Ship risky changes behind Unleash flags that can be turned off without a redeploy, and remove each once stable (4 retired so far).',
+        'Replaced prop drilling of a large order object with narrow, typed props across 36 files, so components get only what they need.',
         'Moved 4 list pages to one typed URL-state pattern (nuqs) with shared hooks, giving the next engineer a single pattern to follow.',
         'Built server-side PDF endpoints with Next.js route handlers and React PDF that merge uploaded attachments into one print-ready letter, with tests for each route.',
         'Write Vitest tests to catch regressions before release (86 test files so far), and review PRs for code and business logic.',
@@ -68,8 +68,7 @@ export const EXPERIENCES = [
     jobdesc: {
       en: [
         'Helped design and build a micro frontend platform with Next.js Multi-Zones and Turborepo, so teams could deploy 11 business apps (sales, finance, HR, inventory, and more) independently behind a single domain.',
-        'Pushed for server-side rendering and a shared shadcn/ui component package across apps, keeping pages fast and consistent.',
-        'Pushed for one URL per flow, so users could share or refresh a page without losing state.',
+        'Pushed for SSR, a shared shadcn/ui package, and one URL per flow, keeping pages fast, consistent, and shareable.',
         'Built the document management system, with file versioning and smooth rendering of large data sets, and real-time chat.',
         'Delivered the company landing page on a headless CMS, so the SEO team could update content without developers.',
         'Released features behind Firebase Remote Config flags, so new menus and flows could be turned on or off without a redeploy.',
@@ -78,8 +77,7 @@ export const EXPERIENCES = [
       ],
       id: [
         'Ikut rancang dan bangun platform micro frontend pakai Next.js Multi-Zones dan Turborepo, jadi tiap tim bisa deploy 11 aplikasi bisnis (sales, finance, HR, inventory, dan lainnya) sendiri-sendiri di bawah satu domain.',
-        'Dorong pemakaian server-side rendering dan package komponen shadcn/ui bersama di semua aplikasi, biar halaman cepat dan tampilannya konsisten.',
-        'Dorong pola satu URL buat tiap alur, jadi halaman bisa di-share atau di-refresh tanpa kehilangan state.',
+        'Dorong pemakaian server-side rendering, package shadcn/ui bersama, dan satu URL buat tiap alur, biar halaman cepat, konsisten, dan gampang di-share.',
         'Bangun sistem manajemen dokumen, lengkap dengan versioning file dan render data besar yang tetap mulus, plus chat real-time.',
         'Rilis landing page perusahaan di atas headless CMS, jadi tim SEO bisa update konten tanpa nunggu developer.',
         'Rilis fitur di balik flag Firebase Remote Config, jadi menu dan alur baru bisa dinyalain atau dimatiin tanpa deploy ulang.',
