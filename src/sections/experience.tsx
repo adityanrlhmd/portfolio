@@ -22,7 +22,7 @@ const T = translations(
       "Where I've worked and what I did there, from government and banking to enterprise platforms.",
     years: 'Years of Shipping Web & Mobile Products',
     summary:
-      'From national procurement to core banking and enterprise platforms. These days most of my time goes into frontend architecture, performance, PR reviews, and helping new teammates get up to speed.',
+      'From national procurement to core banking and enterprise platforms. Most of my recent work has been frontend architecture, performance, PR reviews, and helping new teammates get up to speed.',
   },
   {
     eyebrow: '⚡︎ Riwayat Kerja',
@@ -31,7 +31,7 @@ const T = translations(
       'Pernah kerja di mana aja dan ngapain aja di sana, dari pemerintahan, perbankan, sampai platform enterprise.',
     years: 'Tahun Bikin Produk Web & Mobile',
     summary:
-      'Dari pengadaan nasional sampai core banking dan platform enterprise. Sekarang waktuku lebih banyak habis buat arsitektur frontend, performa, review PR, dan bantu rekan baru cepat nyambung sama codebase.',
+      'Dari pengadaan nasional sampai core banking dan platform enterprise. Belakangan ini kerjaanku paling banyak di arsitektur frontend, performa, review PR, dan bantu rekan baru cepat nyambung sama codebase.',
   }
 );
 
